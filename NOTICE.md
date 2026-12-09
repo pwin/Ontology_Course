@@ -80,11 +80,9 @@ from where its owner publishes it, under its own licence:
 
 `scripts/requirements.txt` names the Python packages the checker uses, fetched
 from PyPI: [`semops-system`](https://pypi.org/project/semops-system/) (MIT or
-Apache-2.0), SemOps System's HOLOS, SHACL engine and quality checks, the Python
-binding of the engine whose WebAssembly build the Turtle Editor Viewer runs; and
-[owlrl](https://github.com/RDFLib/OWL-RL) (W3C), with
-[rdflib](https://github.com/RDFLib/rdflib) (BSD-3-Clause), which it needs, for
-the OWL 2 RL closure. None is needed to do the course.
+Apache-2.0), SemOps System's HOLOS (with its OWL 2 RL closure), SHACL engine and
+quality checks, the Python binding of the engine whose WebAssembly build the
+Turtle Editor Viewer runs. It is not needed to do the course.
 
 The **Turtle Editor Viewer** at <https://semantechs.co.uk/turtle-editor-viewer/>
 is used online and is not part of this repository. Its source is at

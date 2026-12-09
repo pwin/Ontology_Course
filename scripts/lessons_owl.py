@@ -628,7 +628,7 @@ o(
         "reasoning guarantee of its own: EL for large class hierarchies "
         "with existentials, QL for querying data through the ontology, and "
         "RL for rule engines, which is what the editor's reasoner and the "
-        "owlrl closure both are. Each of them drops something, so that EL "
+        "HOLOS closure both are. Each of them drops something, so that EL "
         "has no universals or inverses, QL no existentials on the right, "
         "and RL no existentials on the right either and no class as a "
         "superclass expression with a someValuesFrom in it. The measured "

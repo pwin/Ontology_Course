@@ -178,7 +178,7 @@ def measured_block(l, r: dict | None) -> str:
             v += "<ul class='trip'>" + "".join(f"<li><code>{E(t)}</code></li>" for t in rl["named"][:MAX_ROWS]) + "</ul>"
             if len(rl["named"]) > MAX_ROWS:
                 v += f'<span class="results-note">and {len(rl["named"]) - MAX_ROWS} more</span>'
-        row("OWL 2 RL closure (owlrl; what Show Facts computes)", v)
+        row("OWL 2 RL closure (HOLOS; what Show Facts computes)", v)
     if r.get("rules"):
         labels = {"none": "asserted only", "rules": "rules, one pass", "rules-iterated": "rules, iterated to a fixpoint"}
         trs = "".join(f"<tr><td>{E(labels[m])}</td><td>{n} reported</td></tr>" for m, n in r["rules"].items())
@@ -322,7 +322,7 @@ def lab_html() -> str:
 
   <h4 class="subhead">The same measurements, from the command line</h4>
   <div class="code-wrap"><pre class="code">./scripts/setup-tools.ps1                  # fetches ROBOT, gist, gistBFO, gUFO and BFO into lib/
-pip install -r scripts/requirements.txt     # semops-system, owlrl
+pip install -r scripts/requirements.txt     # semops-system
 python scripts/check_lessons.py             # every lesson, every instrument; about two minutes
 python scripts/check_lessons.py o47 --show  # one lesson, with the inferred triples printed</pre></div>
 </section>"""
