@@ -22,7 +22,7 @@ Edit anything and press **Get All** before you query again. The SPARQL panel run
 
 It does not do what a description-logic reasoner does. It will not tell you an ontology is inconsistent (it materialises the contradiction and carries on), will not find a class that can have no instances, will not infer that one class is under another from their definitions, and will not explain. Lessons [o43](../07-owl/) and [o53](../08-reasoning/) give a SPARQL query that finds in the browser what the DL reasoner would report; [o54](../08-reasoning/), [o55](../08-reasoning/) and [o56](../08-reasoning/) are about what only a DL reasoner does.
 
-The **Measured** block under every lesson in the course document says what an OWL 2 RL closure added to that lesson's file. It is what Show Facts will show you, computed with `owlrl` rather than HyLAR, and the two agree on everything this course asks of them.
+The **Measured** block under every lesson in the course document says what an OWL 2 RL closure added to that lesson's file. It is what Show Facts will show you, computed with HOLOS rather than HyLAR, and the two agree on everything this course asks of them.
 
 ## Shapes, and the Inference dropdown
 
@@ -44,12 +44,12 @@ Nothing, to do the course. Every claim the tools could check has been checked al
 
 ```powershell
 ./scripts/setup-tools.ps1                   # fetches ROBOT, gist, gistBFO, gistUFO, gUFO and BFO into lib/
-pip install -r scripts/requirements.txt     # semops-system, owlrl
+pip install -r scripts/requirements.txt     # semops-system
 python scripts/check_lessons.py             # every lesson, every instrument; about two minutes
 python scripts/check_lessons.py o47 --show  # one lesson, with the inferred triples printed
 ```
 
-ROBOT wraps the OWL API, the OWL 2 profile checker and HermiT, and is the referee for every "in profile", "consistent" and "inferred" in the course. Every check identifier comes from `semops check`, which runs the Ontology Quality Suite's checks. `scripts/metrics.py` computes the OQuaRE metrics. And the SHACL numbers and every companion query's rows come from [SemOps System](https://github.com/pwin/SemopsSystem), which is the engine behind the editor's Validate and Run buttons: compiled to WebAssembly for the browser and bound to Python for the checker, so the results in a Measured block are the results the editor will show you. Both run 0.31.0, so the verdict agrees as well as the results. The OWL 2 RL closure is owlrl's, because SemOps does not have one yet. None of them needs the internet after setup.
+ROBOT wraps the OWL API, the OWL 2 profile checker and HermiT, and is the referee for every "in profile", "consistent" and "inferred" in the course. Every check identifier comes from `semops check`, which runs the Ontology Quality Suite's checks. `scripts/metrics.py` computes the OQuaRE metrics. And the SHACL numbers and every companion query's rows come from [SemOps System](https://github.com/pwin/SemopsSystem), which is the engine behind the editor's Validate and Run buttons: compiled to WebAssembly for the browser and bound to Python for the checker, so the results in a Measured block are the results the editor will show you. The checker was last run on 0.34.1 and the editor ships 0.34.0, and every lesson measures the same on both, so the verdict agrees as well as the results. The OWL 2 RL closure is HOLOS's too. None of them needs the internet after setup.
 
 ## What is where
 

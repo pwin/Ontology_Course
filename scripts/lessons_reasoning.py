@@ -440,7 +440,7 @@ o(
     corner="referent",
     why="There are two kinds of reasoner about, and it pays to know which "
         "one you are holding. An OWL 2 RL engine, which is what the "
-        "editor's HyLAR and the owlrl closure this course measures with "
+        "editor's HyLAR and the HOLOS closure this course measures with "
         "both are, applies rules to triples until nothing new appears: "
         "subclass typing, domain and range, transitive and symmetric "
         "closure, inverses, chains, sameAs from functional properties, "
@@ -467,7 +467,7 @@ o(
         "data and the DL engine for the ontology, and run the DL engine in "
         "the gate, where somebody will read what it says.",
     diagram="""
-                            OWL 2 RL (editor, owlrl)      DL (HermiT)
+                            OWL 2 RL (editor, HOLOS)      DL (HermiT)
    types individuals        yes                            yes
    closes properties        yes                            yes
    sameAs from functional   yes                            yes

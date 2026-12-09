@@ -8,17 +8,16 @@
 
 Each lesson's model is written to build/models/, loaded into HOLOS, and then
 put through whatever its `check` asks for: the OWL 2 profile checker and
-HermiT (through ROBOT), an OWL 2 RL closure (owlrl, the same profile the
+HermiT (through ROBOT), an OWL 2 RL closure (HOLOS's, the same profile the
 editor's reasoner implements), the quality checks (`semops check`), the
 SHACL engine, the OQuaRE metrics, a naming audit, a definition audit, and its
 own SPARQL queries. What comes back is compared with the lesson's `expect`,
 and the run fails on any expectation that does not hold.
 
-HOLOS, the SHACL engine and the checks are SemOps System's, from
-`pip install semops-system`: the engine the Turtle Editor Viewer runs in the
-browser, so a query's rows here are the rows a reader sees there. owlrl is the
-one exception, because SemOps has no OWL 2 RL reasoner yet; it works on rdflib
-graphs, so rdflib is used for that and nothing else.
+HOLOS, its OWL 2 RL closure, the SHACL engine and the checks are SemOps
+System's, from `pip install semops-system`: the engine the Turtle Editor Viewer
+runs in the browser, so a query's rows here are the rows a reader sees there.
+Nothing here runs on rdflib or owlrl any more.
 
 Two files come out of it:
 
@@ -137,59 +136,47 @@ def audit_definitions(g: Graph) -> list[str]:
     return sorted(set(circular))
 
 
-def _nt(t) -> str:
-    """An rdflib term as N-Triples, the form the rest of the checker uses."""
-    import rdflib
-    if isinstance(t, rdflib.URIRef):
-        return f"<{t}>"
-    if isinstance(t, rdflib.BNode):
-        return f"_:{t}"
-    if isinstance(t, rdflib.Literal):
-        text = f'"{escape_literal(str(t))}"'
-        if t.language:
-            return f"{text}@{t.language}"
-        if t.datatype and str(t.datatype) != "http://www.w3.org/2001/XMLSchema#string":
-            return f"{text}^^<{t.datatype}>"
-        return text
-    return str(t)
+_ENTAILED = "https://holos.dev/ns#entailed"
+_EVERY_GRAPH = "CONSTRUCT { ?s ?p ?o } WHERE { { ?s ?p ?o } UNION { GRAPH ?g { ?s ?p ?o } } }"
 
 
 def rl_closure(g: Graph) -> tuple[Graph, list[tuple[str, str, str]]]:
     """The OWL 2 RL closure, and the triples it added about the Trail's own
-    terms. owlrl also adds its axiomatic triples (every XSD datatype, owl:Nothing
-    under every class); those are left out of the list and the count.
+    terms. The closure is HOLOS's: `Store.entail(profile="owl-rl")`, the OWL 2
+    RL/RDF rules on top of RDFS, written into a graph of its own. The list leaves
+    out what is not about the Trail's own terms -- triples about W3C terms,
+    membership of owl:Thing and the like, reflexive triples, blank nodes, and
+    RDFS triples other than subclass, subproperty, domain and range.
 
-    The one place rdflib is used: SemOps has no OWL 2 RL reasoner yet, and owlrl
-    works on rdflib graphs. The graph goes in as N-Triples and the closure comes
-    back the same way. owlrl's closure is generalised RDF, where a literal can be a
-    subject; those triples cannot be written as RDF, and are dropped on the way back,
-    as nothing measured here sits on one."""
-    import owlrl
-    import rdflib
-    from rdflib.namespace import OWL as O, RDFS as RS
-    before = rdflib.Graph().parse(data=g.serialize("ntriples"), format="nt")
-    closed = rdflib.Graph()
-    for t in before:
-        closed.add(t)
-    owlrl.DeductiveClosure(owlrl.OWLRL_Semantics, axiomatic_triples=False, datatype_axioms=False).expand(closed)
+    This used to be the owlrl package on rdflib, because SemOps had no OWL 2 RL
+    reasoner. Measured on all 76 lessons before the switch: the same lessons pass,
+    every lesson's added count, added triples and owl:sameAs pairs are the same,
+    and every reasoned query returns the same number of rows. HOLOS writes no
+    literal subjects and no owlrl axiomatic triples, which the list left out
+    anyway."""
+    from semops_system import holos
+    store = holos.Store()
+    store.load_text(g.serialize("ntriples"), format="ntriples")
+    asserted = {tuple(x.n3() for x in t) for t in store.triples()}
+    store.entail(profile="owl-rl")
     w3c = (RDF, RDFS, OWL, "http://www.w3.org/2001/XMLSchema#")
+    skip_objects = {f"<{OWL}Thing>", f"<{RDFS}Resource>", f"<{OWL}NamedIndividual>", f"<{OWL}Nothing>"}
+    keep_rdfs = {f"<{RDFS}{n}>" for n in ("subClassOf", "subPropertyOf", "domain", "range")}
     new = []
-    for s, p, o in closed:
-        if (s, p, o) in before:
+    for t in store.triples(graph=_ENTAILED):
+        s, p, o = (x.n3() for x in t)
+        if (s, p, o) in asserted or any(x.startswith("_:") for x in (s, p, o)):
             continue
-        if any(isinstance(x, rdflib.BNode) for x in (s, p, o)) or isinstance(s, rdflib.Literal):
+        if s[1:-1].startswith(w3c) or o in skip_objects or s == o:
             continue
-        if str(s).startswith(w3c) or o in (O.Thing, RS.Resource, O.NamedIndividual, O.Nothing) or s == o:
+        if p.startswith(f"<{RDFS}") and p not in keep_rdfs:
             continue
-        if str(p).startswith(RDFS) and p not in (RS.subClassOf, RS.subPropertyOf, RS.domain, RS.range):
-            continue
-        new.append((s, p, o))
-    # A graph iterates in hash order, which changes with every run, and the
-    # course document shows the first few; sorted, it shows the same ones.
-    new.sort(key=lambda t: tuple(map(str, t)))
-    lines = [f"{_nt(s)} {_nt(p)} {_nt(o)} ." for s, p, o in closed
-             if not isinstance(s, rdflib.Literal) and isinstance(p, rdflib.URIRef)]
-    return Graph.from_text("\n".join(lines) + "\n", "ntriples"), [tuple(_nt(x) for x in t) for t in new]
+        new.append((t, (s, p, o)))
+    # Sorted by each term's value, as the list has always been sorted, so the
+    # course document shows the same first few.
+    new.sort(key=lambda item: tuple(getattr(x, "value", None) or x.n3() for x in item[0]))
+    lines = store.query(_EVERY_GRAPH)
+    return Graph.from_text("\n".join(f"{x} ." for x in lines) + "\n", "ntriples"), [nt for _t, nt in new]
 
 
 # Where the checks report a finding about the graph as a whole, such as QUA-005's
