@@ -18,11 +18,11 @@ Edit anything and press **Get All** before you query again. The SPARQL panel run
 
 ## Show Facts is a reasoner, of one kind
 
-**Show Facts** in the graph toolbar runs HyLAR, an OWL 2 RL reasoner, and lists the triples you wrote beside the triples it worked out. It does what a rule engine over triples does: types individuals down a subclass chain, applies domains and ranges, closes transitive and symmetric properties, follows inverses and property chains, merges two individuals under a functional property, and puts individuals into a defined class when the fillers are named.
+**Show Facts** in the graph toolbar runs an OWL 2 RL reasoner, SemOps System's, and lists the triples you wrote beside the triples it worked out. It does what a rule engine over triples does: types individuals down a subclass chain, applies domains and ranges, closes transitive and symmetric properties, follows inverses and property chains, merges two individuals under a functional property, and puts individuals into a defined class when the fillers are named.
 
-It does not do what a description-logic reasoner does. It will not tell you an ontology is inconsistent (it materialises the contradiction and carries on), will not find a class that can have no instances, will not infer that one class is under another from their definitions, and will not explain. Lessons [o43](../07-owl/) and [o53](../08-reasoning/) give a SPARQL query that finds in the browser what the DL reasoner would report; [o54](../08-reasoning/), [o55](../08-reasoning/) and [o56](../08-reasoning/) are about what only a DL reasoner does.
+It reports a contradiction where one of OWL 2 RL's rules concludes false, as for a thing typed with two disjoint classes or two individuals both the same and different: a notice at the top of its window names the rule, and the closure is listed anyway. It does not do the rest of what a description-logic reasoner does. It will not find a contradiction that only follows from comparing definitions, will not find a class that can have no instances, will not infer that one class is under another from their definitions, and will not explain. Lessons [o43](../07-owl/) and [o53](../08-reasoning/) also give a SPARQL query that finds the commonest contradictions in any engine; [o54](../08-reasoning/), [o55](../08-reasoning/) and [o56](../08-reasoning/) are about what only a DL reasoner does.
 
-The **Measured** block under every lesson in the course document says what an OWL 2 RL closure added to that lesson's file. It is what Show Facts will show you, computed with HOLOS rather than HyLAR, and the two agree on everything this course asks of them.
+The **Measured** block under every lesson in the course document says what an OWL 2 RL closure added to that lesson's file. It is what Show Facts will show you: both are SemOps System's OWL 2 RL closure.
 
 ## Shapes, and the Inference dropdown
 

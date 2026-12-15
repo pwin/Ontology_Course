@@ -51,9 +51,10 @@
 #
 #  TRY IT
 #    Show Facts: bt:thing is a bs:Work. Add a second value that is declared
-#    a bs:Person, with Person disjoint from Work, and the RL closure will
-#    type it a Work anyway; HermiT will call the file inconsistent. Same
-#    axiom, two engines, o43's lesson again.
+#    a bs:Person, with Person disjoint from Work, and the RL closure types
+#    it a Work anyway, which puts it in two disjoint classes: Show Facts
+#    reports that (cax-dw), and HermiT calls the file inconsistent. o43's
+#    lesson again.
 #
 #  CORNER    referent
 #  RUNS IN   the browser

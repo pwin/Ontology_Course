@@ -54,9 +54,9 @@
 #
 #  TRY IT
 #    Show Facts: the two towns are owl:sameAs. Add 'bt:place-wigtown
-#    owl:differentFrom bt:place-hay .', Get All, and run the checker:
-#    HermiT now reports the file inconsistent. The editor's closure will
-#    show both triples and say nothing.
+#    owl:differentFrom bt:place-hay .', Get All, and Show Facts again: it
+#    now reports a contradiction (eq-diff1), and so does HermiT, through
+#    the checker.
 #
 #  CORNER    referent
 #  RUNS IN   the browser

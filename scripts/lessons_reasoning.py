@@ -440,16 +440,20 @@ o(
     corner="referent",
     why="There are two kinds of reasoner about, and it pays to know which "
         "one you are holding. An OWL 2 RL engine, which is what the "
-        "editor's HyLAR and the HOLOS closure this course measures with "
-        "both are, applies rules to triples until nothing new appears: "
-        "subclass typing, domain and range, transitive and symmetric "
-        "closure, inverses, chains, sameAs from functional properties, "
-        "allValuesFrom typing, and membership of defined classes wherever "
-        "the fillers are named. It is fast, it scales, it runs in a "
-        "browser, and it never says no.\n\n"
+        "editor's Show Facts runs (SemOps System's closure, the one this "
+        "course measures with), applies rules to triples until nothing new "
+        "appears: subclass typing, domain and range, transitive and "
+        "symmetric closure, inverses, chains, sameAs from functional "
+        "properties, allValuesFrom typing, and membership of defined classes "
+        "wherever the fillers are named. It is fast, it scales and it runs "
+        "in a browser. It says no only where one of its rules concludes "
+        "false, as for a thing typed with two disjoint classes or two "
+        "individuals both the same and different, and then it names the "
+        "rule.\n\n"
         "A description-logic reasoner, HermiT in this course, decides "
         "entailment by searching for a model, and so it classifies classes, "
-        "finds the unsatisfiable ones, reports inconsistency, and explains "
+        "finds the unsatisfiable ones, reports any inconsistency, including "
+        "one that only follows from comparing definitions, and explains "
         "itself, which is to say it can tell you which few axioms make an "
         "inference true. It handles existentials in superclass position and "
         "everything else DL allows, and in return it is slower, it does not "
@@ -473,7 +477,7 @@ o(
    sameAs from functional   yes                            yes
    classifies classes       no                             yes
    finds unsatisfiable      no                             yes
-   reports inconsistency    no (materialises past it)      yes
+   reports inconsistency    where a rule concludes false   any that follows
    explains                 no                             yes (robot explain)
    runs in the browser      yes                            no
    cost                     linear-ish, streams            exponential worst case, whole ontology
@@ -483,7 +487,7 @@ o(
                    bs:EnglishTranslation subClassOf bs:Translation   HermiT only
 """,
     learn=[
-        "RL is rules over triples, fast and browser-sized and never saying no; DL is models, and it classifies, finds the dead classes and explains.",
+        "RL is rules over triples, fast and browser-sized, saying no only where a rule concludes false; DL is models, and it classifies, finds the dead classes and explains.",
         "RL has schema rules too and derives more of the hierarchy than people expect; what it cannot do is compare two definitions as wholes.",
         "Use RL for the data and DL for the ontology, and run DL in the gate.",
         "When a book tells you that the reasoner infers something, ask which kind of reasoner, because the answer changes what you can rely on.",
