@@ -3,5 +3,5 @@
 # SemOps System: HOLOS and its OWL 2 RL closure, the SHACL engine and the quality
 # checks -- the engine the Turtle Editor Viewer runs in the browser, as Python
 # bindings, and `semops diff`. The closure (Store.entail(profile="owl-rl")) needs
-# 0.32.0 or later; the lessons were last measured on 0.34.1.
-semops-system>=0.34.1
+# 0.32.0 or later; the lessons were last measured on 0.35.0.
+semops-system>=0.35.0
