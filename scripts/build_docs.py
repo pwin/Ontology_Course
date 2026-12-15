@@ -308,7 +308,8 @@ def lab_html() -> str:
       labels where the IRIs would be. Untick all three to see the IRIs; module 03 needs them.</p></div>
     <div class="panel"><h3>Show Facts</h3>
       <p>The editor's reasoner is an OWL 2 RL engine. It types individuals, closes transitive and symmetric properties, follows
-      inverses and chains, merges under functional properties, and never reports a contradiction. The <b>Measured</b> block
+      inverses and chains, merges under functional properties, and reports a contradiction where one of its rules concludes
+      false, naming the rule. The <b>Measured</b> block
       under each lesson says what an OWL 2 RL closure added, which is what Show Facts shows.</p></div>
     <div class="panel"><h3>Shapes and the Inference dropdown</h3>
       <p>Some lessons carry a companion shapes file; the button opens it in a second tab already selected. <b>Validate</b>

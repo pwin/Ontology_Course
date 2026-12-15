@@ -97,11 +97,12 @@ o(
         "cheap, since one owl:AllDisjointClasses over the backbone catches "
         "the commonest data-loading error there is, which is a row typed as "
         "the wrong kind.\n\n"
-        "The editor's reasoner is an OWL 2 RL engine and materialises "
-        "rather than judges, so it will not put up a sign saying "
-        "inconsistent. The same contradiction is a query, though, and the "
-        "query runs perfectly well in the browser: find anything typed with "
-        "two classes that are declared disjoint. That query is the SHACL "
+        "The editor's reasoner is an OWL 2 RL engine, and OWL 2 RL has a "
+        "rule for exactly this, cax-dw: Show Facts puts a notice at the top "
+        "of its window naming the rule and the thing typed twice, and lists "
+        "the closure anyway. The same contradiction is also a query, which "
+        "runs in any SPARQL engine: find anything typed with two classes "
+        "that are declared disjoint. That query is the SHACL "
         "course's s25, sh:not, seen from the other side, and it is the one "
         "to keep in the gate.\n\n"
         "Below the backbone, disjointness gets harder to justify, because "
@@ -120,7 +121,7 @@ o(
 """,
     learn=[
         "Disjointness is the cheapest axiom there is and the first that can be contradicted, so declare it across the backbone.",
-        "A DL reasoner reports the contradiction where an RL reasoner materialises straight past it, so keep the query that finds it.",
+        "Both kinds of reasoner report this contradiction, the RL one by its cax-dw rule; keep the query that finds it as well, because a query runs in any engine and in the gate.",
         "Disjointness below the backbone is where the roles start to overlap, so declare it there only with a reason.",
     ],
     body=DECL + """
@@ -256,7 +257,8 @@ bt:shop-errata   a bs:Bookshop .
     check=dict(profile=True, reason=True, rl=True),
     expect=dict(dl=True, consistent=True, inferred=["bt:thing rdf:type bs:Work"], rl_inferred=["bt:thing rdf:type bs:Work"]),
     tryit="Show Facts: bt:thing is a bs:Work. Add a second value that is declared a bs:Person, with Person disjoint from Work, and the "
-          "RL closure will type it a Work anyway; HermiT will call the file inconsistent. Same axiom, two engines, o43's lesson again.",
+          "RL closure types it a Work anyway, which puts it in two disjoint classes: Show Facts reports that (cax-dw), and HermiT calls "
+          "the file inconsistent. o43's lesson again.",
 )
 specs.register("o45", "primerUniversal", "gistRestrictions")
 
@@ -421,8 +423,8 @@ PREFIX owl: <http://www.w3.org/2002/07/owl#>
 SELECT ?a ?b WHERE { ?a owl:sameAs ?b . FILTER(?a != ?b && STR(?a) < STR(?b)) }""", on="reasoned", rows=1)],
     check=dict(profile=True, reason=True, rl=True),
     expect=dict(dl=True, consistent=True, rl_sameas=[["bt:place-hay", "bt:place-wigtown"]]),
-    tryit="Show Facts: the two towns are owl:sameAs. Add 'bt:place-wigtown owl:differentFrom bt:place-hay .', Get All, and run the "
-          "checker: HermiT now reports the file inconsistent. The editor's closure will show both triples and say nothing.",
+    tryit="Show Facts: the two towns are owl:sameAs. Add 'bt:place-wigtown owl:differentFrom bt:place-hay .', Get All, and Show "
+          "Facts again: it now reports a contradiction (eq-diff1), and so does HermiT, through the checker.",
 )
 specs.register("o47", "primerCardinality", "primerEquality")
 
