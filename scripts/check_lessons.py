@@ -195,10 +195,13 @@ def run_checks(path: Path, stage: str, hermit: dict | None, own: str) -> dict:
     command, which ran the logical and reasoning checks over everything; it keeps
     those two categories, unscoped.
 
-    REA-020 and REA-021 need an external DL reasoner, which `semops check` does not
-    run: it runs the checks that have a SHACL shape or a SPARQL query. For stage
-    "ontology" they come from the HermiT run the lesson already makes through ROBOT
-    -- the reasoner the suite took them from, through owlready2."""
+    REA-020 and REA-021, inconsistent and unsatisfiable, are taken from the HermiT
+    run the lesson already makes through ROBOT, for stage "ontology": the reasoner
+    the suite took them from, through owlready2. From 0.36.0 `semops check` reports
+    them too, from its own OWL 2 RL closure and OWL 2 EL classification, but it has
+    no DL reasoner, so it can miss what HermiT finds; where its own reasoning leaves
+    a class undecided it says so, as REA-022, which is kept. REA-010 to REA-012,
+    the OWL 2 profile findings, are its own as well."""
     import semops_system as so
     run = so.check(str(path), engine="sparql")
     if stage == "ontology":

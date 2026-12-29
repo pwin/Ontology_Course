@@ -36,6 +36,15 @@
 #    is narrower still, catching a class disjoint with its own ancestor,
 #    which neither of these is.
 #
+#    semops check, which has no description-logic reasoner, does part of
+#    the reasoner's work. Its OWL 2 EL classification finds Memoir and
+#    Ghost and reports REA-021 for each. OddShop's contradiction needs the
+#    only restriction, which OWL 2 EL leaves out, so for OddShop it reports
+#    REA-022: undecided, and a DL reasoner can settle it. A check that says
+#    it does not know is worth more than one that says nothing. REA-010 to
+#    REA-012 on the measured line say the same restriction puts the file
+#    outside OWL 2 EL, QL and RL.
+#
 #    In set terms an unsatisfiable class is a subset of the empty set,
 #    owl:Nothing is the empty set's name, and 'equivalent to owl:Nothing'
 #    is what a reasoner says when it finds one.
@@ -59,14 +68,14 @@
 #      back empty.
 #
 #  CORNER    referent
-#  RUNS IN   the browser; the unsatisfiable classes on the MEASURED line come from HermiT through ROBOT, and REA-021 from the Quality Suite
+#  RUNS IN   the browser; the unsatisfiable classes on the MEASURED line, and REA-021's count, come from HermiT through ROBOT; REA-010 to REA-012 and REA-022 from semops check
 #  OPEN IN THE EDITOR
 #            https://semantechs.co.uk/turtle-editor-viewer/?dot=https%3A%2F%2Fraw.githubusercontent.com%2Fpwin%2FOntology_Course%2Fmain%2Flessons%2F08-reasoning%2Fo54-unsatisfiable-classes-consistent-and-dead.ttl
 #  SOURCES   OWL 2 Direct Semantics 2.2 Interpretations
 #            https://www.w3.org/TR/owl2-direct-semantics/#Interpretations
 #            SemOps Manual 9.8 Testing the gate itself
 #            https://github.com/pwin/SemOpsManual/blob/main/docs/09-continuous-integration.md#98-testing-the-gate-itself
-#  MEASURED  parses, 25 triples; 7 classes, 1 object property; OWL 2 DL in profile; HermiT: 3 unsatisfiable classes; checks: REA-021
+#  MEASURED  parses, 25 triples; 7 classes, 1 object property; OWL 2 DL in profile; HermiT: 3 unsatisfiable classes; checks: REA-010, REA-011, REA-012, REA-021, REA-022
 # ==========================================================================
 
 @prefix bs:   <https://example.org/bookshop-trail/schema#> .

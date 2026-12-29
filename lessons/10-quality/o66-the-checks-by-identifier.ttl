@@ -37,6 +37,12 @@
 #    deliberately; the right response is an editorial note the check can be
 #    pointed at rather than a domain. A gate reports, and a person decides.
 #
+#    REA-010 to REA-012 are Info findings: the vocabulary is outside OWL 2
+#    EL, QL and RL, and each names an axiom that puts it there, such as a
+#    functional object property for EL. o73 gives the same verdicts from
+#    the profile checker. They are not faults. They say which reasoners can
+#    take the vocabulary whole: only a DL reasoner, as o56 explains.
+#
 #  DIAGRAM
 #       semops check data/01-vocabulary.ttl --engine sparql      then read the findings about bs: terms
 #
@@ -45,6 +51,7 @@
 #       QUA-010      nearly every term      the same: skos:definition
 #       STR-003      bs:statedOn            no domain or range, on purpose (o31, o50); note it, do not fix it
 #       STR-004      every class            no formal definition; most kinds are primitive, and should be (o46)
+#       REA-010..012 many axioms            Info: outside OWL 2 EL, QL and RL, so only a DL reasoner takes it whole (o56)
 #
 #       assert on identifiers, never counts; scope to your namespace; read the remediation
 #
@@ -67,7 +74,7 @@
 #            https://github.com/pwin/consolidated-ontology-quality-suite-python
 #            SemOps Manual 9.4 The right fix: --own-namespace
 #            https://github.com/pwin/SemOpsManual/blob/main/docs/09-continuous-integration.md#94-the-right-fix---own-namespace
-#  MEASURED  parses, 6 triples; checks: QUA-009, QUA-010, STR-003, STR-004
+#  MEASURED  parses, 6 triples; checks: QUA-009, QUA-010, REA-010, REA-011, REA-012, STR-003, STR-004
 # ==========================================================================
 
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
