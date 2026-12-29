@@ -235,7 +235,13 @@ o(
         "the datatype map cannot hold, so that o31 and o50 left both of "
         "them open deliberately; the right response is an editorial note "
         "the check can be pointed at rather than a domain. A gate reports, "
-        "and a person decides.",
+        "and a person decides.\n\n"
+        "REA-010 to REA-012 are Info findings: the vocabulary is outside "
+        "OWL 2 EL, QL and RL, and each names an axiom that puts it there, "
+        "such as a functional object property for EL. o73 gives the same "
+        "verdicts from the profile checker. They are not faults. They say "
+        "which reasoners can take the vocabulary whole: only a DL "
+        "reasoner, as o56 explains.",
     diagram="""
    semops check data/01-vocabulary.ttl --engine sparql      then read the findings about bs: terms
 
@@ -244,6 +250,7 @@ o(
    QUA-010      nearly every term      the same: skos:definition
    STR-003      bs:statedOn            no domain or range, on purpose (o31, o50); note it, do not fix it
    STR-004      every class            no formal definition; most kinds are primitive, and should be (o46)
+   REA-010..012 many axioms            Info: outside OWL 2 EL, QL and RL, so only a DL reasoner takes it whole (o56)
 
    assert on identifiers, never counts; scope to your namespace; read the remediation
 """,
@@ -260,7 +267,7 @@ o(
 """,
     data=DVOCAB,
     check=dict(with_data=DVOCAB, oqs="checks"),
-    expect=dict(oqs=["QUA-009", "QUA-010", "STR-003"]),
+    expect=dict(oqs=["QUA-009", "QUA-010", "STR-003", "REA-010", "REA-011", "REA-012"]),
     local="the identifiers on the MEASURED line come from semops check, which runs the Ontology Quality Suite's checks, keeping the findings about bs: terms: pip install semops-system",
 )
 specs.register("o66", "oqs", "semopsGate")

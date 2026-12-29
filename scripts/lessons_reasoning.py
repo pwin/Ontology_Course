@@ -326,6 +326,14 @@ o(
         "find. LOG-001, the suite's reasoner-free check, is narrower "
         "still, catching a class disjoint with its own ancestor, which "
         "neither of these is.\n\n"
+        "semops check, which has no description-logic reasoner, does part "
+        "of the reasoner's work. Its OWL 2 EL classification finds Memoir "
+        "and Ghost and reports REA-021 for each. OddShop's contradiction "
+        "needs the only restriction, which OWL 2 EL leaves out, so for "
+        "OddShop it reports REA-022: undecided, and a DL reasoner can "
+        "settle it. A check that says it does not know is worth more than "
+        "one that says nothing. REA-010 to REA-012 on the measured line say "
+        "the same restriction puts the file outside OWL 2 EL, QL and RL.\n\n"
         "In set terms an unsatisfiable class is a subset of the empty set, "
         "owl:Nothing is the empty set's name, and 'equivalent to "
         "owl:Nothing' is what a reasoner says when it finds one.",
@@ -362,8 +370,8 @@ bs:OddShop  a owl:Class ;
                     [ a owl:Restriction ; owl:onProperty bs:locatedIn ; owl:allValuesFrom  bs:Publisher ] .
 """,
     check=dict(profile=True, reason=True, oqs="ontology"),
-    expect=dict(dl=True, unsat=["Memoir", "OddShop", "Ghost"], oqs=["REA-021"], oqs_not=["LOG-001", "REA-020"]),
-    local="the unsatisfiable classes on the MEASURED line come from HermiT through ROBOT, and REA-021 from the Quality Suite",
+    expect=dict(dl=True, unsat=["Memoir", "OddShop", "Ghost"], oqs=["REA-021", "REA-022"], oqs_not=["LOG-001", "REA-020"]),
+    local="the unsatisfiable classes on the MEASURED line, and REA-021's count, come from HermiT through ROBOT; REA-010 to REA-012 and REA-022 from semops check",
 )
 specs.register("o54", "directSemantics", "semopsTestGate")
 
